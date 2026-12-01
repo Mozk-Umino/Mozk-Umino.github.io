@@ -40,6 +40,12 @@ const SOURCES = [
     JSON.parse(await get('https://qiita.com/api/v2/users/MOZK_SEA/items?per_page=100')).map(i => ({title: i.title, url: i.url, date: i.created_at}))},
   {activity: 'note', where: 'note', fetch: async () =>
     JSON.parse(await get('https://note.com/api/v2/creators/100_99_1e12/contents?kind=note&page=1')).data.contents.map(c => ({title: c.name, url: `https://note.com/100_99_1e12/n/${c.key}`, date: c.publishAt}))},
+  // shortcut: ショートはタイトルの #Shorts で外す（付け忘れた回は混ざる）。混ざるようになったら動画の長さで見分ける
+  // YouTube の RSS は直近15本しか返さず8週の平均が出せないので、更新案内の頻度（where）は手書きのまま
+  {activity: '数字あそびラボ（YouTube）', fetch: async () =>
+    tag(await get('https://www.youtube.com/feeds/videos.xml?channel_id=UCu_SgWF-qOqZ3H1qZVHOqgA'), 'entry')
+      .map(e => ({title: unxml(tag(e, 'title')[0]), url: `https://www.youtube.com/watch?v=${tag(e, 'yt:videoId')[0]}`, date: tag(e, 'published')[0]}))
+      .filter(v => !/#shorts/i.test(v.title))},
 ];
 
 export function freq(items, weekly, now = Date.now()) {
