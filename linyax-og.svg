@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1c1e28"/>
+  <g transform="translate(420 5) scale(15)" fill="#f2a3bd"><ellipse cx="6" cy="11" rx="1.8" ry="2.4"/><ellipse cx="10" cy="6.5" rx="1.8" ry="2.5"/><ellipse cx="14.5" cy="6.5" rx="1.8" ry="2.5"/><ellipse cx="18.5" cy="11" rx="1.8" ry="2.4"/><path d="M12 12c-3 0-5 3-5 5.2C7 20 9.500 20 12 19.500c2.500.5 5 .5 5-2.300C17 15 15 12 12 12z"/></g>
+  <text x="600" y="525" text-anchor="middle" font-family="Ubuntu,Helvetica,Arial,sans-serif" font-size="175" font-weight="700" fill="#f0f1f8">Li<tspan fill="#f2a3bd">nya</tspan>x</text>
+</svg>
