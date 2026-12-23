@@ -278,7 +278,8 @@ for (const g of data.groups) {
       el('img', {src: c.thumb, alt: '店員さん1号（もも）', loading: 'lazy'}),
       el('div', {}, el('h3', {textContent: c.name}), el('p', {textContent: c.role}), ext(c.url, 'X: @momo_0book'))));
   }
-  if (g.id === 'games') sec.append(el('div', {className: 'official'}, el('a', {href: '/games/', textContent: 'ゲームの一覧ページで見る'})));
+  if (g.id === 'games') sec.append(el('a', {className: 'feature', href: '/games/'}, el('img', {src: '/games/sekirei-2.jpg', alt: '', loading: 'lazy'}),
+    el('div', {}, el('b', {textContent: 'もずくのゲーム棚'}), el('span', {textContent: '遊んでいる画面を見ながら選べる一覧ページです'}))));
   let acts = data.activities.filter(a => a.group === g.id);
   if (g.subs) acts = acts.slice().sort((x, y) => g.subs.indexOf(x.sub) - g.subs.indexOf(y.sub));
   let curSub = null;
