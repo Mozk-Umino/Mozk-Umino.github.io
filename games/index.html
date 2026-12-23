@@ -46,7 +46,7 @@ header a{margin-left:auto;color:var(--sub);font-size:14px;padding:12px 0}
 section h2{font-size:19px;margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
 section h2 small{font-size:13px;font-weight:500;color:var(--sub)}
 .shelf{display:grid;gap:16px;margin-bottom:40px;grid-template-columns:repeat(5,1fr)}
-.shelf.big{grid-template-columns:repeat(3,1fr)}
+.shelf.big{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .tile{background:var(--panel);border-radius:6px;overflow:hidden;transition:transform .15s,box-shadow .15s}
 .tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 2px var(--key),0 12px 24px #0008}
 .tile div.info{padding:12px;display:grid;gap:8px}
@@ -66,6 +66,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding:
  .big .tile b{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.tile,.hero{transition:none}}
+.hero h2,.tile b{text-wrap:balance}
 </style>
 <header><div class="wrap"><h1>もずくのゲーム棚</h1><a href="/">作者のページ</a></div></header>
 <main class="wrap" id="main"></main>
@@ -95,18 +96,16 @@ const slides = picks.map((p, n) => el('div', {className: 'hero'}, el('img', {src
   el('div', {className: 'info'}, el('span', {className: 'label', textContent: n === 0 ? 'いちばん新しいゲーム' : p.shot ? 'ゲーム' : '眺める・作る'}),
     el('h2', {textContent: p.name}), el('p', {textContent: p.what}), tags(p),
     el('a', {className: 'play', href: p.url, textContent: p.shot ? 'あそぶ' : 'ひらく'}))));
-const dots = picks.map((p, n) => el('button', {type: 'button', ariaLabel: p.name + 'を表示', onclick: () => { show(n); setAuto(false); }}, el('i')));
-const toggle = el('button', {type: 'button', onclick: () => setAuto(!auto)});
+const dots = picks.map((p, n) => el('button', {type: 'button', ariaLabel: p.name + 'を表示', onclick: () => { show(n); clearInterval(timer); }}, el('i')));
 const box = el('div', {className: 'slides'}, ...slides);
-let now = 0, auto, timer;
+let now = 0, timer;
 const show = n => { now = n; slides.forEach((s, i) => { s.classList.toggle('on', i === n); dots[i].ariaCurrent = String(i === n); }); };
-const setAuto = on => {
-  auto = on; toggle.textContent = on ? '停止' : '再生'; clearInterval(timer);
-  // 読んでいる・押そうとしている間は切り替えない
-  if (on) timer = setInterval(() => { if (!box.matches(':hover, :focus-within') && !document.hidden) show((now + 1) % slides.length); }, 6000);
-};
-show(0); setAuto(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-main.append(box, el('div', {className: 'dots'}, ...dots, toggle),
+show(0);
+// 読んでいる・押そうとしている間は切り替えない。横棒で選んだら止める
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => {
+  if (!box.matches(':hover, :focus-within') && !document.hidden) show((now + 1) % slides.length);
+}, 6000);
+main.append(box, el('div', {className: 'dots'}, ...dots),
   shelf('ゲーム', games, 'big'), shelf('眺める・作る', others, ''));
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="http"]');
