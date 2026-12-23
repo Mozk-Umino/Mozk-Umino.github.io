@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>もずくのゲーム棚</title>
+<meta name="description" content="もずく・らてっくすが作った、ブラウザですぐ遊べるゲームと、眺めたり作ったりして遊べるものの一覧です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="もずくのゲーム棚">
+<meta property="og:description" content="もずく・らてっくすが作った、ブラウザですぐ遊べるゲームと、眺めたり作ったりして遊べるものの一覧です。">
+<meta property="og:url" content="https://mozk-umino.github.io/games/">
+<meta property="og:image" content="https://mozk-umino.github.io/games/sekirei.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.jpg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XX7LRGBW43"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XX7LRGBW43');</script>
+<style>
+:root{--bg:#0d1a18;--bar:#091311;--panel:#162825;--line:#2b443f;--text:#e9f0ec;--sub:#b3c5be;--key:#ffc94a;--ink:#1d1600}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.65 system-ui,"Hiragino Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+img{display:block;width:100%;aspect-ratio:40/21;object-fit:cover}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{background:var(--bar);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+h1{font-size:19px;font-weight:800;margin:0;white-space:nowrap}
+header a{margin-left:auto;color:var(--sub);font-size:14px;padding:12px 0}
+.hero{display:grid;grid-template-columns:1.75fr 1fr;background:var(--panel);border-radius:6px;overflow:hidden;grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.hero.on{opacity:1;visibility:visible}
+.slides{display:grid;margin-top:28px}
+.dots{display:flex;justify-content:center;align-items:center;margin-bottom:20px}
+.dots button{background:none;border:0;color:var(--sub);font:inherit;font-size:13px;min-width:44px;height:44px;cursor:pointer;display:grid;place-items:center}
+.dots button:focus-visible{outline:3px solid var(--key)}
+.dots i{width:26px;height:5px;border-radius:3px;background:#5c7a73}
+.dots [aria-current=true] i{background:var(--key)}
+.hero img{height:100%}
+@media(max-width:760px){.hero img{height:auto}}
+.hero div.info{padding:24px;display:flex;flex-direction:column;gap:12px}
+.label{color:var(--key);font-size:13px;font-weight:700}
+.hero h2{font-size:25px;line-height:1.35;margin:0}
+.hero p{margin:0;font-size:15px;color:var(--sub)}
+.play{margin-top:auto;background:var(--key);color:var(--ink);font-weight:800;font-size:18px;text-align:center;border-radius:4px;padding:12px}
+.play:hover{filter:brightness(1.1)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;line-height:1;color:var(--sub);border:1px solid var(--line);border-radius:3px;padding:5px 7px}
+section h2{font-size:19px;margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
+section h2 small{font-size:13px;font-weight:500;color:var(--sub)}
+.shelf{display:grid;gap:16px;margin-bottom:40px;grid-template-columns:repeat(5,1fr)}
+.shelf.big{grid-template-columns:repeat(3,1fr)}
+.tile{background:var(--panel);border-radius:6px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 2px var(--key),0 12px 24px #0008}
+.tile div.info{padding:12px;display:grid;gap:8px}
+.tile b{font-size:15px;line-height:1.4}
+.big .tile b{font-size:17px}
+footer a{text-decoration:underline}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding:20px 0 40px}
+@media(max-width:760px){
+ .wrap{padding:0 14px}
+ .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .slides{margin-top:14px}
+ .hero div.info{padding:16px}
+ .hero h2{font-size:21px}
+ .shelf,.shelf.big{grid-template-columns:1fr 1fr;gap:12px}
+ .tile:last-child:nth-child(odd){grid-column:1/-1}
+ .tile div.info{padding:10px}
+ .big .tile b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.tile,.hero{transition:none}}
+</style>
+<header><div class="wrap"><h1>もずくのゲーム棚</h1><a href="/">作者のページ</a></div></header>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap"><p>このページは Google アナリティクスで閲覧数とリンクのクリック先を集計しています（Cookie を使います。ブラウザの設定で無効にできます）。詳しくは <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のポリシー</a>。</p><p>© もずく・らてっくす</p></div></footer>
+<script type="module">
+// 作品データは個人ページ（../index.html の id="data"）の1か所だけに置き、ここでは読むだけ
+const main = document.getElementById('main');
+const load = async () => {
+  const r = await fetch('/');
+  if (!r.ok) throw new Error(r.status);
+  const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+  return JSON.parse(doc.getElementById('data').textContent).activities.filter(a => a.group === 'games');
+};
+const items = await load().catch(e => {
+  main.innerHTML = '<p>一覧を読み込めませんでした。<a href="/#games"><u>作者のページのゲーム欄</u></a>から開けます。</p>';
+  throw e;
+});
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const tags = p => el('div', {className: 'tags'}, ...(p.tags || []).map(t => el('span', {textContent: t})));
+const tile = p => el('a', {className: 'tile', href: p.url}, el('img', {src: p.shot || p.thumb, alt: ''}),
+  el('div', {className: 'info'}, el('b', {textContent: p.name}), tags(p)));
+const shelf = (name, list, cls) => el('section', {}, el('h2', {}, name, el('small', {textContent: list.length + '本'})),
+  el('div', {className: 'shelf ' + cls}, ...list.map(tile)));
+const games = items.filter(p => p.shot).reverse(), others = items.filter(p => !p.shot).reverse();
+const picks = [...games, ...others].slice(0, 5);
+const slides = picks.map((p, n) => el('div', {className: 'hero'}, el('img', {src: p.shot || p.thumb, alt: ''}),
+  el('div', {className: 'info'}, el('span', {className: 'label', textContent: n === 0 ? 'いちばん新しいゲーム' : p.shot ? 'ゲーム' : '眺める・作る'}),
+    el('h2', {textContent: p.name}), el('p', {textContent: p.what}), tags(p),
+    el('a', {className: 'play', href: p.url, textContent: p.shot ? 'あそぶ' : 'ひらく'}))));
+const dots = picks.map((p, n) => el('button', {type: 'button', ariaLabel: p.name + 'を表示', onclick: () => { show(n); setAuto(false); }}, el('i')));
+const toggle = el('button', {type: 'button', onclick: () => setAuto(!auto)});
+const box = el('div', {className: 'slides'}, ...slides);
+let now = 0, auto, timer;
+const show = n => { now = n; slides.forEach((s, i) => { s.classList.toggle('on', i === n); dots[i].ariaCurrent = String(i === n); }); };
+const setAuto = on => {
+  auto = on; toggle.textContent = on ? '停止' : '再生'; clearInterval(timer);
+  // 読んでいる・押そうとしている間は切り替えない
+  if (on) timer = setInterval(() => { if (!box.matches(':hover, :focus-within') && !document.hidden) show((now + 1) % slides.length); }, 6000);
+};
+show(0); setAuto(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+main.append(box, el('div', {className: 'dots'}, ...dots, toggle),
+  shelf('ゲーム', games, 'big'), shelf('眺める・作る', others, ''));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="http"]');
+  if (a && typeof gtag === 'function') gtag('event', 'hub_click', {link_url: a.href, block: a.closest('.slides') ? 'games-hero' : 'games-shelf'});
+});
+</script>
+</html>
