@@ -14,7 +14,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XX7LRGBW43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XX7LRGBW43');</script>
 <style>
-:root{--bg:#0d1a18;--panel:#152623;--line:#2b443f;--text:#eef4f1;--sub:#b3c5be;--key:#ffc94a;--ink:#1d1600}
+:root{--bg:#0d1a18;--line:#2b443f;--text:#eef4f1;--sub:#b3c5be;--key:#ffc94a;--ink:#1d1600}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.7 system-ui,"Hiragino Sans",sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -22,33 +22,35 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--key);outline-offset
 img{display:block;width:100%;aspect-ratio:40/21;object-fit:cover}
 .wrap{max-width:1200px;margin:auto;padding:0 24px}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:72px}
-header svg{width:26px;height:30px;color:var(--key)}
+header small{color:var(--sub);font-size:13px}
+h1,h2,.tile b,.play{font-feature-settings:"palt"}
 h1{font-size:20px;font-weight:800;letter-spacing:.04em;margin:0;white-space:nowrap}
 header a{margin-left:auto;color:var(--sub);font-size:14px;padding:12px 0;white-space:nowrap}
 header a:hover{color:var(--text)}
 /* 今出ている作品の画像を、ぼかして後ろに敷く */
-.glow{position:absolute;inset:0 0 auto;height:620px;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
-.glow img{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(50px) brightness(.42);opacity:0;transition:opacity .8s}
+.glow{position:absolute;inset:0 0 auto;height:620px;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 35%,transparent)}
+.glow img{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(50px) brightness(.5) saturate(1.2);opacity:0;transition:opacity .8s}
 .glow img.on{opacity:1}
 .slides{display:grid;box-shadow:0 18px 50px #0007;border-radius:10px;touch-action:pan-y}
-.hero{grid-area:1/1;display:grid;grid-template-columns:2.15fr 1fr;background:var(--panel);border-radius:10px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.hero{grid-area:1/1;display:grid;grid-template-columns:2.15fr 1fr;background:#0d1a18b3;border-radius:10px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .hero.on{opacity:1;visibility:visible}
 .hero img{height:100%}
+.hero.on .info>*{animation:rise .5s .1s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .hero .info{padding:24px;display:flex;flex-direction:column;gap:12px}
 .label{color:var(--key);font-size:13px;font-weight:700}
-.hero h2{font-size:27px;line-height:1.35;margin:0}
-.hero h2,.tile b{text-wrap:balance;word-break:auto-phrase}
+.hero h2{font-size:30px;line-height:1.3;letter-spacing:.01em;margin:0}
+.hero h2,.tile b{text-wrap:balance;word-break:auto-phrase;overflow-wrap:anywhere}
 .hero p{margin:0;font-size:15px;color:var(--sub);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:12px;line-height:1;background:#ffffff14;border-radius:3px;padding:6px 8px}
 .play{margin-top:auto;background:var(--key);color:var(--ink);font-weight:800;font-size:18px;text-align:center;border-radius:6px;padding:12px;transition:background .15s}
 .play:hover{background:#ffdb85}
-.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0 52px}
-.strip button{position:relative;padding:0;border:0;background:none;cursor:pointer;opacity:.6;transition:opacity .2s}
-.strip button:hover,.strip [aria-current=true]{opacity:1}
-.strip img{border-radius:6px}
-.strip i{position:absolute;inset:auto 0 0;height:4px;border-radius:0 0 6px 6px;overflow:hidden}
-.strip [aria-current=true] img{box-shadow:0 0 0 2px var(--key)}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:10px 0 52px}
+.strip button{position:relative;padding:14px 0 10px;border:0;background:none;cursor:pointer;color:var(--sub);font:inherit;font-size:13px;line-height:1.45;text-align:left;display:grid;align-content:start}
+.strip button:hover,.strip [aria-current=true]{color:var(--text)}
+.strip i{position:absolute;inset:4px 0 auto;height:3px;border-radius:2px;overflow:hidden;background:#ffffff2e}
+.strip button:hover i{background:#ffffff66}
 /* この線が端まで伸びたら次へ進む（animationend）。見ている間は線ごと止まる */
 .strip [aria-current=true] i::after{content:"";display:block;height:100%;background:var(--key);transform-origin:left;animation:fill 7s linear}
 .slides:hover~.strip i::after,.slides:has(:focus-visible)~.strip i::after{animation-play-state:paused!important}
@@ -57,31 +59,34 @@ section h2{font-size:21px;letter-spacing:.02em;margin:0 0 16px;display:flex;alig
 section h2 small{font-size:13px;font-weight:500;color:var(--sub)}
 .shelf{display:grid;gap:24px 16px;margin-bottom:52px;grid-template-columns:repeat(5,1fr)}
 .shelf.big{gap:28px 20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.tile img{border-radius:8px;transition:transform .2s,box-shadow .2s}
+.tile img{border-radius:8px;box-shadow:0 0 0 1px #ffffff14;transition:transform .2s,box-shadow .2s}
 .tile:hover img,.tile:focus-visible img{transform:translateY(-4px);box-shadow:0 0 0 2px var(--key),0 14px 26px #0009}
 .tile .info{padding-top:12px;display:grid;gap:2px}
 .tile b{font-size:14px;line-height:1.45}
 .big .tile b{font-size:16px}
-.tile span{font-size:13px;color:var(--sub)}
+.tile span{font-size:13px;color:var(--key)}
+.tile p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--sub);word-break:auto-phrase}
+.tile:active img{transform:scale(.98)}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:20px 0 40px}
 footer a{text-decoration:underline}
 @media(max-width:760px){
  .wrap{padding:0 16px}
  header .wrap{min-height:60px}
+ header small{display:none}
  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}
  .hero img{height:auto}
  .hero .info{padding:16px;gap:10px}
  .hero h2{font-size:21px}
  .hero p{-webkit-line-clamp:3}
- .strip{gap:8px;margin:6px 0 36px}
- .strip button{padding:8px 0}
- .strip i{bottom:8px}
+ .strip{gap:6px;margin:0 0 20px}
+ .strip button{height:44px;font-size:0}
+ .strip i{top:20px;height:4px}
  .shelf,.shelf.big{grid-template-columns:1fr 1fr;gap:20px 12px;margin-bottom:40px}
  .big .tile b{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*,::after{transition:none!important;animation:none!important}}
 </style>
-<header><div class="wrap"><svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 28c-4-7 4-9 1-16M13 28c-5-9 5-14 0-26M21 28c4-6-4-10-1-18"/></svg><h1>もずくのゲーム棚</h1><a href="/">作者のページ</a></div></header>
+<header><div class="wrap"><h1>もずくのゲーム棚</h1><small>ブラウザですぐ遊べます</small><a href="/">作者のページ</a></div></header>
 <main class="wrap" id="main"></main>
 <footer><div class="wrap"><p>このページは Google アナリティクスで閲覧数とリンクのクリック先を集計しています（Cookie を使います。ブラウザの設定で無効にできます）。詳しくは <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のポリシー</a>。</p><p>© もずく・らてっくす</p></div></footer>
 <script type="module">
@@ -100,7 +105,7 @@ const items = await load().catch(e => {
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const tags = p => el('div', {className: 'tags'}, ...(p.tags || []).map(t => el('span', {textContent: t})));
 const tile = p => el('a', {className: 'tile', href: p.url}, el('img', {src: p.shot || p.thumb, alt: ''}),
-  el('div', {className: 'info'}, el('b', {textContent: p.name}), el('span', {textContent: (p.tags || []).join('・')})));
+  el('div', {className: 'info'}, el('b', {textContent: p.name}), el('span', {textContent: (p.tags || []).join('・')}), ...(p.shot && p.forWho ? [el('p', {textContent: p.forWho})] : [])));
 const shelf = (name, list, cls) => el('section', {}, el('h2', {}, name, el('small', {textContent: list.length + '本'})),
   el('div', {className: 'shelf ' + cls}, ...list.map(tile)));
 const games = items.filter(p => p.shot).reverse(), others = items.filter(p => !p.shot).reverse();
@@ -109,7 +114,7 @@ const slides = picks.map((p, n) => el('div', {className: 'hero'}, el('img', {src
   el('div', {className: 'info'}, el('span', {className: 'label', textContent: n === 0 ? 'いちばん新しいゲーム' : p.shot ? 'ゲーム' : '眺める・作る'}),
     el('h2', {textContent: p.name}), el('p', {textContent: p.what}), tags(p),
     el('a', {className: 'play', href: p.url, textContent: p.shot ? 'あそぶ' : 'ひらく'}))));
-const strip = picks.map((p, n) => el('button', {type: 'button', ariaLabel: p.name + 'を表示', onclick: () => show(n)}, el('img', {src: p.shot || p.thumb, alt: ''}), el('i')));
+const strip = picks.map((p, n) => el('button', {type: 'button', ariaLabel: p.name + 'を表示', onclick: () => show(n)}, el('i'), p.name));
 const glow = picks.map(p => el('img', {src: p.shot || p.thumb, alt: ''}));
 const box = el('div', {className: 'slides'}, ...slides);
 let now = 0, x0;
