@@ -60,14 +60,20 @@ section h2{font-size:21px;letter-spacing:.02em;margin:0 0 16px;display:flex;alig
 section h2 small{font-size:13px;font-weight:500;color:var(--sub)}
 .shelf{display:grid;gap:24px 16px;margin-bottom:52px;grid-template-columns:repeat(5,1fr)}
 .shelf.big{gap:28px 20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.tile img{border-radius:8px;box-shadow:0 0 0 1px #ffffff14;transition:transform .2s,box-shadow .2s}
-.tile:hover img,.tile:focus-visible img{transform:translateY(-4px);box-shadow:0 0 0 2px var(--key),0 14px 26px #0009}
-.tile .info{padding-top:12px;display:grid;gap:2px}
+.tile img{border-radius:8px;box-shadow:0 0 0 1px #ffffff14;transition:box-shadow .15s}
+.tile .info{position:relative;padding-top:12px;display:grid;gap:2px}
+.pop{position:absolute;inset:0 0 auto;z-index:2;padding:12px 14px 14px;display:grid;gap:2px;background:#1b302c;border-radius:0 0 8px 8px;box-shadow:0 0 0 2px var(--key),0 18px 34px #000a;clip-path:inset(0 -60px -60px);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.pop em{margin-top:10px;background:var(--key);color:var(--ink);font-style:normal;font-weight:800;font-size:14px;text-align:center;border-radius:5px;padding:7px}
+.tile:focus-visible .pop{opacity:1;visibility:visible}
+.tile:focus-visible img{border-radius:8px 8px 0 0;box-shadow:0 0 0 2px var(--key)}
+@media(hover:hover){
+ .tile:hover .pop{opacity:1;visibility:visible;transition-delay:.12s}
+ .tile:hover img{border-radius:8px 8px 0 0;box-shadow:0 0 0 2px var(--key)}
+}
 .tile b{font-size:14px;line-height:1.45}
 .big .tile b{font-size:16px}
 .tile span{font-size:13px;color:var(--key)}
 .tile p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--sub);word-break:auto-phrase}
-.tile:active img{transform:scale(.98)}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:20px 0 40px}
 footer a{text-decoration:underline}
 @media(max-width:760px){
@@ -106,7 +112,11 @@ const items = await load().catch(e => {
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const tags = p => el('div', {className: 'tags'}, ...(p.tags || []).map(t => el('span', {textContent: t})));
 const tile = p => el('a', {className: 'tile', href: p.url}, el('img', {src: p.shot || p.thumb, alt: ''}),
-  el('div', {className: 'info'}, el('b', {textContent: p.name}), el('span', {textContent: (p.tags || []).join('・')}), ...(p.shot && p.forWho ? [el('p', {textContent: p.forWho})] : [])));
+  el('div', {className: 'info'}, el('b', {textContent: p.name}), el('span', {textContent: (p.tags || []).join('・')}),
+    el('p', {textContent: p.shot && p.forWho || p.what.split('。')[0] + '。'}),
+    // マウスを乗せたとき（キーボードなら選んだとき）に全文を出す札。上の文と重なるので読み上げからは外す
+    el('div', {className: 'pop', ariaHidden: 'true'}, el('b', {textContent: p.name}), el('span', {textContent: (p.tags || []).join('・')}),
+      el('p', {textContent: p.what}), el('em', {textContent: p.shot ? 'あそぶ' : 'ひらく'}))));
 const shelf = (name, list, cls) => el('section', {}, el('h2', {}, name, el('small', {textContent: list.length + '本'})),
   el('div', {className: 'shelf ' + cls}, ...list.map(tile)));
 const games = items.filter(p => p.shot).reverse(), others = items.filter(p => !p.shot).reverse();
