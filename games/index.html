@@ -8,7 +8,7 @@
 <meta property="og:title" content="もずくのゲーム棚">
 <meta property="og:description" content="もずく・らてっくすが作った、ブラウザですぐ遊べるゲームと、眺めたり作ったりして遊べるものの一覧です。">
 <meta property="og:url" content="https://mozk-umino.github.io/games/">
-<meta property="og:image" content="https://mozk-umino.github.io/games/sekirei.jpg">
+<meta property="og:image" content="https://mozk-umino.github.io/games/sekirei-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/games/icon.svg" type="image/svg+xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XX7LRGBW43"></script>
@@ -62,6 +62,7 @@ section h2 small{font-size:13px;font-weight:500;color:var(--sub)}
 .shelf.big{gap:28px 20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .tile img{border-radius:8px;box-shadow:0 0 0 1px #ffffff14;transition:box-shadow .15s}
 .tile .info{position:relative;padding-top:12px;display:grid;gap:2px}
+.pop>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .pop{position:absolute;inset:0 0 auto;z-index:2;padding:12px 14px 14px;display:grid;gap:2px;background:#1b302c;border-radius:0 0 8px 8px;box-shadow:0 0 0 2px var(--key),0 18px 34px #000a;clip-path:inset(0 -60px -60px);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
 .pop em{margin-top:10px;background:var(--key);color:var(--ink);font-style:normal;font-weight:800;font-size:14px;text-align:center;border-radius:5px;padding:7px}
 .tile:focus-visible .pop{opacity:1;visibility:visible}
@@ -111,24 +112,39 @@ const items = await load().catch(e => {
 });
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const tags = p => el('div', {className: 'tags'}, ...(p.tags || []).map(t => el('span', {textContent: t})));
-const tile = p => el('a', {className: 'tile', href: p.url}, el('img', {src: p.shot || p.thumb, alt: ''}),
+// 遊んでいる画面を順に見せる。返り値を clearInterval で止める
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const play = (img, cuts, ms) => {
+  let k = 0;
+  img.src = cuts[0];
+  if (still) return;
+  cuts.forEach(src => { new Image().src = src; });
+  return setInterval(() => { img.src = cuts[++k % cuts.length]; }, ms);
+};
+const tile = p => {
+  const img = el('img', {src: p.cuts[0], alt: ''});
+  let timer;
+  const stop = () => { clearInterval(timer); img.src = p.cuts[0]; };
+  const go = () => { stop(); timer = play(img, p.cuts, 900); };
+  return el('a', {className: 'tile', href: p.url, onmouseenter: go, onmouseleave: stop, onfocus: go, onblur: stop}, img,
   el('div', {className: 'info'}, el('b', {textContent: p.name}), el('span', {textContent: (p.tags || []).join('・')}),
-    el('p', {textContent: p.shot && p.forWho || p.what.split('。')[0] + '。'}),
+    el('p', {textContent: p.game && p.forWho || p.what.split('。')[0] + '。'}),
     // マウスを乗せたとき（キーボードなら選んだとき）に全文を出す札。上の文と重なるので読み上げからは外す
     el('div', {className: 'pop', ariaHidden: 'true'}, el('b', {textContent: p.name}), el('span', {textContent: (p.tags || []).join('・')}),
-      el('p', {textContent: p.what}), el('em', {textContent: p.shot ? 'あそぶ' : 'ひらく'}))));
+      el('p', {textContent: p.what}), el('em', {textContent: p.game ? 'あそぶ' : 'ひらく'}))));
+};
 const shelf = (name, list, cls) => el('section', {}, el('h2', {}, name, el('small', {textContent: list.length + '本'})),
   el('div', {className: 'shelf ' + cls}, ...list.map(tile)));
-const games = items.filter(p => p.shot).reverse(), others = items.filter(p => !p.shot).reverse();
+const games = items.filter(p => p.game).reverse(), others = items.filter(p => !p.game).reverse();
 const picks = [...games, ...others].slice(0, 5);
-const slides = picks.map((p, n) => el('div', {className: 'hero'}, el('img', {src: p.shot || p.thumb, alt: ''}),
-  el('div', {className: 'info'}, el('span', {className: 'label', textContent: n === 0 ? 'いちばん新しいゲーム' : p.shot ? 'ゲーム' : '眺める・作る'}),
+const slides = picks.map((p, n) => el('div', {className: 'hero'}, el('img', {src: p.cuts[0], alt: ''}),
+  el('div', {className: 'info'}, el('span', {className: 'label', textContent: n === 0 ? 'いちばん新しいゲーム' : p.game ? 'ゲーム' : '眺める・作る'}),
     el('h2', {textContent: p.name}), el('p', {textContent: p.what}), tags(p),
-    el('a', {className: 'play', href: p.url, textContent: p.shot ? 'あそぶ' : 'ひらく'}))));
+    el('a', {className: 'play', href: p.url, textContent: p.game ? 'あそぶ' : 'ひらく'}))));
 const strip = picks.map((p, n) => el('button', {type: 'button', ariaLabel: p.name + 'を表示', onclick: () => show(n)}, el('i'), p.name));
-const glow = picks.map(p => el('img', {src: p.shot || p.thumb, alt: ''}));
+const glow = picks.map(p => el('img', {src: p.cuts[0], alt: ''}));
 const box = el('div', {className: 'slides'}, ...slides);
-let now = 0, x0;
+let now = 0, x0, timer;
 const show = n => {
   now = (n + picks.length) % picks.length;
   picks.forEach((p, i) => {
@@ -136,6 +152,8 @@ const show = n => {
     glow[i].classList.toggle('on', i === now);
     strip[i].ariaCurrent = String(i === now);
   });
+  clearInterval(timer);
+  timer = play(slides[now].firstChild, picks[now].cuts, 7100 / picks[now].cuts.length); // 線が伸びきる7秒で一巡
 };
 show(0);
 const bar = el('div', {className: 'strip', onanimationend: () => show(now + 1)}, ...strip);
