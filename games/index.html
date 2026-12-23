@@ -101,7 +101,7 @@ footer a{text-decoration:underline}
 // 作品データは個人ページ（../index.html の id="data"）の1か所だけに置き、ここでは読むだけ
 const main = document.getElementById('main');
 const load = async () => {
-  const r = await fetch('/');
+  const r = await fetch('/', {cache: 'no-cache'}); // 保存された古いデータと組み合わさると表示が壊れる
   if (!r.ok) throw new Error(r.status);
   const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
   return JSON.parse(doc.getElementById('data').textContent).activities.filter(a => a.group === 'games');
