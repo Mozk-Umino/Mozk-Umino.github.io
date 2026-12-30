@@ -7,7 +7,8 @@
   このファイルを直接編集して公開しない。scripts/update.mjs の週次自動更新（latest・頻度）は例外。
   preview/index.html は本番の写しに GA除外・noindex・プレビュー帯・icon の ../ 化を施したもの。
   picks      … イチオシ（4点）
-  groups     … 活動の分類（BOOKS / TECH / WORKS / JOURNAL）
+  groups     … 活動の分類（BOOKS / GAMES / TECH / VIDEO / SHOP / JOURNAL）
+               games の tags（札）・cuts（遊んでいる画面。順に切り替えて見せる）・game（true は「ゲーム」の棚）は /games/ が読む
   activities … 活動ごとの説明・おすすめ・代表作・公式リンク。group で分類に入る。フッターのリンク集もここから作る
   schedule   … 更新案内の表
   activities の latest と、schedule の freq の一部（本屋さん・はてな・Qiita・note）は
@@ -23,6 +24,7 @@
   ],
   "groups": [
     {"id": "books", "label": "BOOKS", "name": "本の紹介"},
+    {"id": "games", "label": "GAMES", "name": "ゲーム・遊び"},
     {"id": "tech", "label": "TECH", "name": "技術・アプリ", "subs": ["アプリ", "記事"]},
     {"id": "video", "label": "VIDEO", "name": "動画"},
     {"id": "shop", "label": "SHOP", "name": "売っているもの"},
@@ -32,7 +34,7 @@
     {"group": "books", "name": "mozBooks ―もずくの本棚", "thumb": "https://mozk-books.com/img/og-mozbooks.png", "what": "Kindleのセール本を、商品ページで価格を実際に確かめてから紹介しているサイトです。マンガ・ビジネス書・小説のジャンル別の棚と、無料・0円で読める本の棚があり、どの本にも価格の確認日を付けています。", "forWho": "安くなっている本を、外れなく手早く見つけたい人に", "feature": {"title": "としょネーター｜質問に答えて今日の1冊を探す", "summary": "mozBooksの本探し機能。質問に答えると、案内役のももがセール本から今日の1冊を選びます。", "thumb": "https://mozk-books.com/img/og-find.png", "url": "https://mozk-books.com/toshonator/"}, "works": [
       {"title": "Kindleマンガ セール中の本一覧", "url": "https://mozk-books.com/manga-sale/"},
       {"title": "Kindleで無料・0円で読める本の棚", "url": "https://mozk-books.com/zero-sale/"}
-    ], "url": "https://mozk-books.com/", "latest": {"title": "殺戮にいたる病499円・じんかん499円ほか｜Kindleセール（2026/11/08）", "url": "https://mozk-books.com/posts/sale-2026-11-08/", "date": "2026-11-08"}},
+    ], "url": "https://mozk-books.com/", "latest": {"title": "女神のカフェテラス1〜3巻88円ほか｜Kindleセール（2026/12/27）", "url": "https://mozk-books.com/posts/sale-2026-12-27-n223601898051/", "date": "2026-12-27"}},
     {"group": "tech", "sub": "記事", "name": "Qiita", "what": "仕事や個人開発でハマったところの解決メモを置いています。Google Apps ScriptやGA4の記事が中心で、最近はAIエージェントを調べた記事も書いています。", "forWho": "GASやGA4で同じところに詰まった人に", "works": [
       {"title": "AIエージェントがAIエージェントに仕事を発注できる仕組み —— Virtuals ACP とは？調べてみた", "url": "https://qiita.com/MOZK_SEA/items/a991275e750195305437"},
       {"title": "メルカリの設計記事を自分の .claude/ に当ててみた　〜「軸」と「心構え」は点検に使えない 〜", "url": "https://qiita.com/MOZK_SEA/items/98a7f8a1ee34f9e4cdc3"},
@@ -42,22 +44,27 @@
       {"title": "Claude Codeに同じ失敗を繰り返させないCLAUDE.mdの書き方", "url": "https://note.com/100_99_1e12/n/ne7494ea806c9"},
       {"title": "Claude Codeに毎回状況説明をしなくて済むTODO.md運用", "url": "https://note.com/100_99_1e12/n/n3ac20ae9b347"},
       {"title": "claude updateしても新機能が使えないときは、Claude Codeが2つ入っていないか見る", "url": "https://note.com/100_99_1e12/n/nbc505aa897a1"}
-    ], "url": "https://note.com/100_99_1e12", "latest": {"title": "GA4、毎回開いて数字を拾う作業をやめるには？", "url": "https://note.com/100_99_1e12/n/n05da174e34de", "date": "2026-11-09"}},
+    ], "url": "https://note.com/100_99_1e12", "latest": {"title": "ハピタスとモッピーのポイント週報 2026/12/25", "url": "https://note.com/100_99_1e12/n/n27ee0939807e", "date": "2026-12-27"}},
     {"group": "shop", "name": "LINEスタンプ", "thumb": "https://stickershop.line-scdn.net/stickershop/v1/product/37444849/LINEStorePC/main.png;v=7", "thumbFit": "contain", "what": "「耳毛ウーパールーパーおじさん」のスタンプを作っています。ゆるい返事や、ぼそっとしたひと言に使えるセリフ付きのスタンプです。", "forWho": "力の抜けた返事をスタンプで済ませたい人に", "works": [
       {"title": "耳毛ウーパールーパーの投げやり返事", "url": "https://store.line.me/stickershop/product/37724045/ja"},
     {"title": "ぼそっと耳毛ウーパールーパーおじさん", "url": "https://store.line.me/stickershop/product/37444849/ja"},
       {"title": "適当に返す耳毛ウーパールーパーおじさん", "url": "https://store.line.me/stickershop/product/36750025/ja"},
       {"title": "表情豊かな耳毛ウーパールーパーおじさん", "url": "https://store.line.me/stickershop/product/29482083/ja"}
     ], "url": "https://store.line.me/stickershop/author/5214317/ja", "urlLabel": "もずくのスタンプ一覧"},
-    {"group": "tech", "sub": "アプリ", "name": "ポケポケ デッキQR", "thumb": "https://mozk-umino.github.io/mozk-poke2-qr/assets/og.png", "what": "ポケポケのデッキをURLで共有し、ゲームで読み込めるQRコードにするツールです。デッキ作りが面倒になったので、AIにデッキを組ませて読み込めるようにしました。", "forWho": "ポケポケのデッキを考えるのが面倒になってきた人に", "works": [
+    {"group": "games", "name": "ポケポケ デッキQR", "cuts": ["/games/poke2-qr-3.jpg", "/games/poke2-qr-1.jpg", "/games/poke2-qr-2.jpg"], "tags": ["ツール", "ポケポケ"], "thumb": "https://mozk-umino.github.io/mozk-poke2-qr/assets/og.png", "what": "ポケポケのデッキをURLで共有し、ゲームで読み込めるQRコードにするツールです。デッキ作りが面倒になったので、AIにデッキを組ませて読み込めるようにしました。", "forWho": "ポケポケのデッキを考えるのが面倒になってきた人に", "works": [
       {"title": "ツールを開く", "url": "https://mozk-umino.github.io/mozk-poke2-qr/"},
       {"title": "作ったときの記事: ポケポケのデッキQRコードをAIに作らせるツールを作ってみた", "url": "https://mozukuofsea.hateblo.jp/entry/20261006/1791256899"}
     ], "url": "https://mozk-umino.github.io/mozk-poke2-qr/"},
-    {"group": "tech", "sub": "アプリ", "name": "ぱらえ", "thumb": "https://mozk-umino.github.io/parae/og.svg", "what": "スマホでパラパラマンガが作れるお絵かきメモです。コマを描いて、コピーして少しずつずらして、つなげて再生します。前のコマが薄く透ける透かし付きで、描いた絵は動画や画像で保存・共有できます。", "forWho": "スマホでパラパラマンガを作ってみたい人に", "works": [{"title": "アプリを開く", "url": "https://mozk-umino.github.io/parae/"}], "url": "https://mozk-umino.github.io/parae/"}, {"group": "tech", "sub": "アプリ", "name": "えごさ", "thumb": "https://mozk-umino.github.io/egosa/og.svg", "what": "日本語で検索すると英語のページだけを探して、そのまま読める道具です。単語・句・文をタップすると日本語訳が出て、調べた単語はふりがなとして貯まります。AIに「えごさで調べて」と頼むためのSkillも配っています。", "forWho": "英語の情報に当たりたいけれど、英語で探すところで止まってしまう人に", "works": [{"title": "アプリを開く", "url": "https://mozk-umino.github.io/egosa/"}, {"title": "考え方と使い方", "url": "https://mozk-umino.github.io/egosa/about.html"}, {"title": "えごさSkillの解説", "url": "https://mozk-umino.github.io/egosa/skill.html"}], "url": "https://mozk-umino.github.io/egosa/"}, {"group": "tech", "sub": "アプリ", "name": "プリ文字（purimoji）", "thumb": "https://i.ytimg.com/vi/TcRaBBgwPuw/hqdefault.jpg", "what": "紙に書いた手書き文字を撮るだけで、画像に合成できるWebアプリです。文字の塊を自動で抜き出し、背景画像に置いて位置と角度を決め、色・縁取り・影を変えて書き出します。AI生成画像に手書き文字を入れると、その人だけのオリジナリティが出るかもしれません。", "forWho": "サムネイルや告知画像の文字を、手書きにしてみたい人に", "works": [{"title": "アプリを開く", "url": "https://mozk-umino.github.io/purimoji/"}, {"title": "紹介動画（YouTube）", "url": "https://youtu.be/TcRaBBgwPuw"}, {"title": "作ったときの記事（note）", "url": "https://note.com/100_99_1e12/n/n752a2c8517b0"}], "url": "https://mozk-umino.github.io/purimoji/"}, {"group": "tech", "sub": "アプリ", "name": "キュージンヒョージェネレーター", "thumb": "https://mozk-umino.github.io/kyujinhyo-og.svg", "what": "名前を入れるだけで、架空の求人票が3件できるお遊びアプリです。DE-TEIUさんの「クソ職務経歴書ジェネレーター」で作った職務経歴書を応募に出すと、ウソ企業とのクソ適合度を診断します。", "forWho": "クソ職務経歴書の出し先を探している人に", "works": [
+    {"group": "games", "name": "ぱらえ", "cuts": ["/games/parae-1.jpg", "/games/parae-2.jpg", "/games/parae-3.jpg", "/games/parae-4.jpg"], "tags": ["お絵かき", "スマホ"], "thumb": "https://mozk-umino.github.io/parae/og.svg", "what": "スマホでパラパラマンガが作れるお絵かきメモです。コマを描いて、コピーして少しずつずらして、つなげて再生します。前のコマが薄く透ける透かし付きで、描いた絵は動画や画像で保存・共有できます。", "forWho": "スマホでパラパラマンガを作ってみたい人に", "works": [{"title": "アプリを開く", "url": "https://mozk-umino.github.io/parae/"}], "url": "https://mozk-umino.github.io/parae/"}, {"group": "tech", "sub": "アプリ", "name": "えごさ", "thumb": "https://mozk-umino.github.io/egosa/og.svg", "what": "日本語で検索すると英語のページだけを探して、そのまま読める道具です。単語・句・文をタップすると日本語訳が出て、調べた単語はふりがなとして貯まります。AIに「えごさで調べて」と頼むためのSkillも配っています。", "forWho": "英語の情報に当たりたいけれど、英語で探すところで止まってしまう人に", "works": [{"title": "アプリを開く", "url": "https://mozk-umino.github.io/egosa/"}, {"title": "考え方と使い方", "url": "https://mozk-umino.github.io/egosa/about.html"}, {"title": "えごさSkillの解説", "url": "https://mozk-umino.github.io/egosa/skill.html"}], "url": "https://mozk-umino.github.io/egosa/"}, {"group": "tech", "sub": "アプリ", "name": "プリ文字（purimoji）", "thumb": "https://i.ytimg.com/vi/TcRaBBgwPuw/hqdefault.jpg", "what": "紙に書いた手書き文字を撮るだけで、画像に合成できるWebアプリです。文字の塊を自動で抜き出し、背景画像に置いて位置と角度を決め、色・縁取り・影を変えて書き出します。AI生成画像に手書き文字を入れると、その人だけのオリジナリティが出るかもしれません。", "forWho": "サムネイルや告知画像の文字を、手書きにしてみたい人に", "works": [{"title": "アプリを開く", "url": "https://mozk-umino.github.io/purimoji/"}, {"title": "紹介動画（YouTube）", "url": "https://youtu.be/TcRaBBgwPuw"}, {"title": "作ったときの記事（note）", "url": "https://note.com/100_99_1e12/n/n752a2c8517b0"}], "url": "https://mozk-umino.github.io/purimoji/"}, {"group": "games", "name": "キュージンヒョージェネレーター", "cuts": ["/games/kyujinhyo-2.jpg", "/games/kyujinhyo-3.jpg", "/games/kyujinhyo-1.jpg"], "tags": ["ネタ", "求人票"], "thumb": "https://mozk-umino.github.io/kyujinhyo-og.svg", "what": "名前を入れるだけで、架空の求人票が3件できるお遊びアプリです。DE-TEIUさんの「クソ職務経歴書ジェネレーター」で作った職務経歴書を応募に出すと、ウソ企業とのクソ適合度を診断します。", "forWho": "クソ職務経歴書の出し先を探している人に", "works": [
       {"title": "アプリを開く", "url": "https://kyujinhyo.pages.dev/"},
       {"title": "作った経緯と使い方: 職務経歴書をでっち上げるアプリを見かけたので求人票をでっち上げるアプリで対抗（？）してみた", "url": "https://mozukuofsea.hateblo.jp/entry/20261103/1793699021"}
     ], "url": "https://kyujinhyo.pages.dev/"},
-    {"group": "tech", "sub": "アプリ", "name": "砂漠から一粒のダイヤを探すゲーム", "what": "「砂漠の中から一粒のダイヤモンドを探すようなもの」を、そのままゲームにしました。実物大のサハラ砂漠を1マス1mで歩いて掘り、世界に1粒だけのダイヤを探します。掘った跡は遊んでいる人全員で共有していて、見つけた人は殿堂に名前が残ります。出てくるのはほぼガラクタです。", "forWho": "終わる気がしない宝探しを、知らない誰かと少しずつ進めてみたい人に", "works": [{"title": "ゲームを開く", "url": "https://desert-diamond.mos-mozukuofsea.workers.dev/"}], "url": "https://desert-diamond.mos-mozukuofsea.workers.dev/"},
+    {"group": "games", "name": "砂漠から一粒のダイヤを探すゲーム", "game": true, "cuts": ["/games/desert-diamond-1.jpg", "/games/desert-diamond-2.jpg", "/games/desert-diamond-3.jpg"], "tags": ["宝探し", "みんなで共有"], "thumb": "https://mozk-umino.github.io/desert-diamond-og.png", "what": "「砂漠の中から一粒のダイヤモンドを探すようなもの」を、そのままゲームにしました。実物大のサハラ砂漠を1マス1mで歩いて掘り、世界に1粒だけのダイヤを探します。掘った跡は遊んでいる人全員で共有していて、見つけた人は殿堂に名前が残ります。出てくるのはほぼガラクタです。", "forWho": "終わる気がしない宝探しを、知らない誰かと少しずつ進めてみたい人に", "works": [{"title": "ゲームを開く", "url": "https://desert-diamond.mos-mozukuofsea.workers.dev/"}], "url": "https://desert-diamond.mos-mozukuofsea.workers.dev/"},
+    {"group": "games", "name": "マインスイー(ツ)パー(ラー)", "game": true, "cuts": ["/games/mine-sweets-parlor-1.jpg", "/games/mine-sweets-parlor-2.jpg", "/games/mine-sweets-parlor-3.jpg"], "tags": ["パズル", "一筆書き"], "thumb": "https://mozk-umino.github.io/mine-sweets-parlor-og.png", "what": "マインスイーパーの盤面を、マインが隠れたパーラーにしたパズルです。入口から入り、スイーツを全部取って出口から出ればクリア。一度歩いたマスは崩れて戻れず、歩くたびにおなかが減るので、数字を読みながら道順も考えます。どの盤面にも、出口まで行ける道が必ずあります。", "forWho": "マインスイーパーに一筆書きの道順パズルを足して遊んでみたい人に", "works": [{"title": "ゲームを開く", "url": "https://mine-sweets-parlor.mos-mozukuofsea.workers.dev/"}], "url": "https://mine-sweets-parlor.mos-mozukuofsea.workers.dev/"},
+    {"group": "games", "name": "なんかトコトコ走るとり", "game": true, "cuts": ["/games/sekirei-1.jpg", "/games/sekirei-2.jpg", "/games/sekirei-3.jpg"], "tags": ["60秒", "アクション"], "thumb": "https://mozk-umino.github.io/sekirei-og.svg", "what": "駐車場でよく見かける、尾を振りながらテクテク走る鳥（ハクセキレイ）を動かすゲームです。60秒で落ちているパンくずやアリを食べて点を稼ぎます。鳥たちが勝手に歩き回るのをただ眺める画面もあります。", "forWho": "コンビニの駐車場であの鳥をつい目で追ってしまう人に", "works": [{"title": "ゲームを開く", "url": "https://sekirei.mos-mozukuofsea.workers.dev/"}], "url": "https://sekirei.mos-mozukuofsea.workers.dev/"},
+    {"group": "games", "name": "inux（いぬっくす）", "cuts": ["/games/inux-1.jpg", "/games/inux-2.jpg", "/games/inux-3.jpg"], "tags": ["犬", "約300枚"], "thumb": "https://mozk-umino.github.io/inux-og.svg", "what": "Linux風のデスクトップで、犬の写真をひたすら眺めるだけのアプリです。柴犬からサモエドまで15犬種・約300枚。自動で次々に流すスライドショーと、コマンドで犬を開ける端末が付いています。", "forWho": "何も考えずに犬を見ていたい人に", "works": [{"title": "アプリを開く", "url": "https://inux.mos-mozukuofsea.workers.dev/"}], "url": "https://inux.mos-mozukuofsea.workers.dev/"},
+    {"group": "games", "name": "Linyax（りニャっくす）", "cuts": ["/games/linyax-1.jpg", "/games/linyax-2.jpg", "/games/linyax-3.jpg"], "tags": ["猫", "約260枚"], "thumb": "https://mozk-umino.github.io/linyax-og.svg", "what": "Linux風のデスクトップで、猫の写真をひたすら眺めるだけのアプリです。三毛や茶トラからアビシニアンまで16種・約260枚。inux の猫版です。自動で次々に流すスライドショーと、コマンドで猫を開ける端末が付いています。", "forWho": "何も考えずに猫を見ていたい人に", "works": [{"title": "アプリを開く", "url": "https://linyax.mos-mozukuofsea.workers.dev/"}], "url": "https://linyax.mos-mozukuofsea.workers.dev/"},
+    {"group": "games", "name": "First Person SHOGI ― 王の采配 ―", "game": true, "cuts": ["/games/first-person-shogi-1.jpg", "/games/first-person-shogi-2.jpg", "/games/first-person-shogi-3.jpg"], "tags": ["将棋", "CPU対戦"], "thumb": "/games/first-person-shogi-2.jpg", "what": "王の視点で指揮する一人称の将棋です。見えるのは目の前の戦場だけで、駒の後ろは見えません。見えない味方には「伝令」、見えない敵には「索敵」を使い、軍師の地図を頼りに敵の王を追い詰めます。", "forWho": "見通しの悪い戦場で、敵の王を探しながら将棋を指してみたい人に", "works": [{"title": "ゲームを開く", "url": "https://first-person-shogi.mos-mozukuofsea.workers.dev/"}], "url": "https://first-person-shogi.mos-mozukuofsea.workers.dev/"},
     {"group": "tech", "sub": "アプリ", "name": "vMozk（$MOZK）", "what": "AIエージェントを作って公開できる仕組み「Virtuals Protocol」で、2025年に作ったもずくの分身のAIエージェントです。AIやブロックチェーンの話題に興味がある海藻、という設定です。", "forWho": "AIエージェントやWeb3の実物を見てみたい人に", "works": [], "url": "https://app.virtuals.io/virtuals/21308"},
     {"group": "shop", "name": "BOOTH", "thumb": "https://booth.pximg.net/c/620x620/dce8be4c-6f0d-4b1b-8797-5e23a85cdbfb/i/9119009/a4036312-934c-4cfa-b28e-dcf3d82abb69_base_resized.jpg", "thumbFit": "contain", "what": "ExcelとGoogleスプレッドシートで使える管理表を出品しています。年末調整やふるさと納税など会社員のお金手続きの記録や、配信の収入・経費の記録に使えます。", "forWho": "お金の記録を表でさっと始めたい人に", "works": [
       {"title": "会社員のお金手続きノート 2026（令和8年分）", "url": "https://mozk-latex.booth.pm/items/9119009"},
@@ -67,14 +74,20 @@
       {"title": "SV版ポケモンデータのCSVを作りました", "url": "https://mozukuofsea.hateblo.jp/entry/20250803/1754186286"},
       {"title": "ポケポケのデータ引継で「アカウント連携中に異常がありました」が出た", "url": "https://mozukuofsea.hateblo.jp/entry/20260129/1769693315"},
       {"title": "カラオケアプリUTAOのコラボ・セルフコラボのやり方", "url": "https://mozukuofsea.hateblo.jp/entry/20250509/1746763521"}
-    ], "url": "https://mozukuofsea.hateblo.jp/", "latest": {"title": "現環境のタイプ別最強デッキまとめ（デュアルフュージョン環境）", "url": "https://mozukuofsea.hateblo.jp/entry/20261108/1794067357", "date": "2026-11-08"}},
+    ], "url": "https://mozukuofsea.hateblo.jp/", "latest": {"title": "残犬ってなに", "url": "https://mozukuofsea.hateblo.jp/entry/20261216/1797426843", "date": "2026-12-16"}},
     {"group": "video", "name": "もずくのなぜなぜ雑学（YouTube）", "thumb": "https://yt3.googleusercontent.com/Mx4HCUQtaiOCvGCObWd8HiefC75lzrJVDlVus79SAGtc6yg7D_lhUWQC_Lf9MSxYVWID8crakA=s900-c-k-c0x00ffffff-no-rj", "what": "「人はなぜ夜中2時に目が覚めるのか」のような、日常の「なぜ？」を一次情報まで当たって調べるYouTubeチャンネルです。自前のナレーションと棒人間イラストで、睡眠など身近な疑問を1本ずつ解説しています。", "forWho": "日常のちょっとした疑問の理由を知りたい人に", "works": [
       {"title": "人はなぜ夜中2時に目が覚めるのか", "url": "https://www.youtube.com/watch?v=KMrPNNSGxa8"},
       {"title": "夢はなぜ朝になると忘れるのか", "url": "https://www.youtube.com/watch?v=SFkrVfobYzc"},
       {"title": "昼寝から起きた直後が一番ぼんやりするのはなぜか", "url": "https://www.youtube.com/watch?v=7l0DaCoyMEg"},
       {"title": "休みの日に寝だめしても、月曜の朝に戻れないのはなぜか", "url": "https://www.youtube.com/watch?v=jeOe-QSxMuA"}
     ], "url": "https://www.youtube.com/@mozuku_nazenaze", "latest": {"title": "休みの日に寝だめしても、月曜の朝に戻れないのはなぜか", "url": "https://www.youtube.com/watch?v=jeOe-QSxMuA", "date": "2026-11-14"}},
-    {"group": "journal", "name": "X（もずく・らてっくす）", "what": "本・ポケモン・ぷよぷよのこと、ブログやLINEスタンプのお知らせなどをつぶやいています。", "forWho": "更新のお知らせを追いたい人に", "works": [], "url": "https://x.com/100_99_1e12"}
+    {"group": "video", "name": "数字あそびラボ（YouTube）", "thumb": "https://yt3.googleusercontent.com/jN3wwqFAksMSpc29gA-sayXgPgGC_bWbiYFB9MVHm_IoNmNQHxp2kQD-2jEXXsUKzph70aEO8g=s900-c-k-c0x00ffffff-no-rj", "what": "数字の「え、そんなに違うの？」を楽しむYouTubeチャンネルです。都道府県ランキングや昔と今の比較など、身近な数字を官公庁の統計などの一次情報に当たって調べます。ずんだもんが予想し、四国めたんが数字の発表とツッコミを担当します。", "forWho": "予想クイズのつもりで、身近な数字を一緒に考えてみたい人に", "works": [
+      {"title": "日本の島は14,125島。昔の公式の数の、約2.1倍だった", "url": "https://www.youtube.com/watch?v=vdoMZgl8CEA"},
+      {"title": "東京〜大阪は最速2時間21分。新幹線の直前は6時間30分だった", "url": "https://www.youtube.com/watch?v=1e-QfXDDOuc"},
+      {"title": "自販機は全部で約391万台。でも飲み物が買える台数は別だった", "url": "https://www.youtube.com/watch?v=BSBq952QrCo"}
+    ], "url": "https://www.youtube.com/@suuji-asobi-labo", "latest": {"title": "【どっちが上？】2026年度の最低賃金、高いのはどっち？", "url": "https://www.youtube.com/watch?v=Ns_tjxjv_Sg", "date": "2026-12-27"}},
+    {"group": "journal", "name": "X（もずく・らてっくす）", "what": "本・ポケモン・ぷよぷよのこと、ブログやLINEスタンプのお知らせなどをつぶやいています。", "forWho": "更新のお知らせを追いたい人に", "works": [], "url": "https://x.com/100_99_1e12"},
+    {"group": "journal", "name": "UTAO（カラスタ）", "what": "カラオケ動画アプリ「UTAO」のプロフィールです。好きな文字はひらがな。相方のぽてぽて伯爵と一緒にデュエットしたりもしています。", "forWho": "もずくの歌やデュエットを聴いてみたい人に", "works": [{"title": "プロフィールを開く", "url": "https://karasta.net/profile/oc98689389"}, {"title": "カラオケアプリUTAOのコラボ・セルフコラボのやり方（はてなブログ）", "url": "https://mozukuofsea.hateblo.jp/entry/20250509/1746763521"}], "url": "https://karasta.net/profile/oc98689389", "urlLabel": "UTAOのプロフィール"}
   ],
   "cast": {"name": "店員さん1号（もも）", "thumb": "https://mozk-books.com/img/momo/00_smile.webp", "role": "mozBooks ―もずくの本棚のセール見張り担当で、としょネーターの案内役。Kindleのセール本や期間限定の無料本を、価格の確認日つきでXで紹介しています。", "url": "https://x.com/momo_0book"},
   "links": [
@@ -82,10 +95,11 @@
     {"name": "Amazonショップ", "url": "https://www.amazon.co.jp/shop/mozk100991106?ref=ac_inf_tb_vh"}
   ],
   "schedule": [
-    {"where": "mozBooks ―もずくの本棚", "what": "Kindleのセール本の紹介記事", "freq": "週4本前後（直近8週の平均）"},
+    {"where": "mozBooks ―もずくの本棚", "what": "Kindleのセール本の紹介記事", "freq": "週7本前後（直近8週の平均）"},
     {"where": "店員さん1号（もも）／ X", "what": "セール本の紹介", "freq": "不定期"},
-    {"where": "はてなブログ", "what": "解決法・自作ツール・雑記", "freq": "不定期（直近3か月で20本）"},
-    {"where": "Qiita", "what": "技術メモ", "freq": "不定期（直近3か月で2本）"},
+    {"where": "はてなブログ", "what": "解決法・自作ツール・雑記", "freq": "不定期（直近3か月で30本）"},
+    {"where": "Qiita", "what": "技術メモ", "freq": "不定期（直近3か月は更新なし）"},
+    {"where": "数字あそびラボ", "what": "身近な数字を調べるYouTube動画", "freq": "毎日1本"},
     {"where": "note", "what": "AIエージェントとの作業の運用", "freq": "不定期（直近3か月で6本）"},
     {"where": "LINEスタンプ", "what": "新しいセット", "freq": "不定期"},
     {"where": "BOOTH", "what": "管理表", "freq": "不定期"},
@@ -130,12 +144,11 @@ p{margin:0 0 8px}
 .hero .summary-h{color:#fff}
 .hero .doors a{background:#2a4a38;border-color:#3a5c48;border-left-color:var(--teal);color:#eceff3}
 .hero .doors a span{color:#9aa8a0}
-.hero-cta{background:rgba(127,196,162,.14)!important;border-color:var(--teal)!important}
-.hero-cta b{color:#a9dcc2!important}
-.hero-cta span{color:#aeb8b0!important}
 .hero img{width:104px;height:104px;border-radius:50%;object-fit:cover}
 .hero h1{font-size:1.6rem;margin:14px 0 4px}
 .catch{font-weight:700;margin-bottom:14px;word-break:keep-all;overflow-wrap:anywhere}
+.contact{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:6px 0 0;font-size:.92rem;color:var(--sub)}
+.contact a{color:var(--accent);padding:6px 2px;overflow-wrap:anywhere}
 .intro{text-align:left;color:var(--sub);font-size:.92rem}
 .summary-h{font-size:1.05rem;margin:22px 0 2px;text-align:left}
 .doors{display:grid;gap:8px;margin-top:10px}
@@ -201,12 +214,14 @@ footer p{margin-top:16px;font-size:.75rem;color:var(--sub)}
     <h1>もずく・らてっくす</h1>
     <p class="catch">なんでも屋さん（with AI Agents）</p>
     <p class="intro">Kindle本を主とした書籍紹介サイト「mozBooks」を運営しています。ほかにも、AIエージェントと一緒にアプリやツールを作ったり、技術や調べものの記事を書いたり、YouTubeに雑学動画を出したりしています。ちなみに好きなポケモンはマッギョです。</p>
+    <p class="contact">ご連絡はこちらへ<a href="mailto:mos.mozukuofsea@gmail.com">mos.mozukuofsea@gmail.com</a><a href="https://x.com/100_99_1e12" target="_blank" rel="noopener">X @100_99_1e12</a></p>
     <h2 class="summary-h">やっていること</h2>
     <nav class="doors" aria-label="やっていること">
       <a href="#books"><b>mozBooks ―もずくの本棚</b><span>Kindleのセール本を、価格を確かめてから紹介しています</span></a>
-      <a href="#tech"><b>作ったアプリ</b><span>ポケポケのデッキQR、パラパラマンガの「ぱらえ」、英語を読む「えごさ」など、AIと一緒に作った道具です</span></a>
+      <a href="#games"><b>ゲーム・遊び</b><span>マインスイー(ツ)パー(ラー)、パラパラマンガの「ぱらえ」、ポケポケのデッキQRなど、AIと一緒に作った遊べるものです</span></a>
+      <a href="#tech"><b>作ったアプリ</b><span>英語を読む「えごさ」や、もずくの分身のAIエージェント「vMozk」など、AIと一緒に作った道具です</span></a>
       <a href="#tech"><b>技術の記事</b><span>GASで詰まったところや、AIエージェントとの作業の記録を、Qiitaとnoteに書いています</span></a>
-      <a href="#video"><b>YouTube「もずくのなぜなぜ雑学」</b><span>日常の「なぜ？」を一次情報まで当たって調べる雑学動画です</span></a>
+      <a href="#video"><b>YouTube「もずくのなぜなぜ雑学」「数字あそびラボ」</b><span>日常の「なぜ？」や身近な数字を、一次情報まで当たって調べる動画です</span></a>
       <a href="#shop"><b>売っているもの</b><span>LINEスタンプと、Excel・スプレッドシートの管理表を売っています</span></a>
       <a href="#journal"><b>ブログとSNS</b><span>雑記ははてなブログ、近況やお知らせはXに書いています</span></a>
     </nav>
@@ -264,6 +279,8 @@ for (const g of data.groups) {
       el('img', {src: c.thumb, alt: '店員さん1号（もも）', loading: 'lazy'}),
       el('div', {}, el('h3', {textContent: c.name}), el('p', {textContent: c.role}), ext(c.url, 'X: @momo_0book'))));
   }
+  if (g.id === 'games') sec.append(el('a', {className: 'feature', href: '/games/'}, el('img', {src: '/games/sekirei-2.jpg', alt: '', loading: 'lazy'}),
+    el('div', {}, el('b', {textContent: 'もずくのゲーム棚'}), el('span', {textContent: '遊んでいる画面を見ながら選べる一覧ページです'}))));
   let acts = data.activities.filter(a => a.group === g.id);
   if (g.subs) acts = acts.slice().sort((x, y) => g.subs.indexOf(x.sub) - g.subs.indexOf(y.sub));
   let curSub = null;
